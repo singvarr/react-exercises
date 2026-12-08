@@ -1,7 +1,4 @@
-import { Demo } from '../../components/Demo'
 import { Exercise } from '../../components/Exercise'
-import { NotARerender, RerenderDemo } from './Demos'
-import source from './Demos.tsx?raw'
 import MyExercise from './Exercise'
 
 export default function Page() {
@@ -24,16 +21,6 @@ export default function Page() {
         «Ре-рендер» — це повторний виклик функції компонента. Це ще не означає зміну DOM: React порівнює
         результат з попереднім і оновлює лише те, що реально змінилося.
       </div>
-      <Demo title="Лічильники рендерів" source={source}>
-        <RerenderDemo />
-      </Demo>
-      <Demo title="Звичайна змінна не викликає рендер">
-        <NotARerender />
-      </Demo>
-      <p>
-        Спробуй: «Змінити state батька» → рендеряться Parent і Child, але не MemoChild.
-        «Змінити prop label» → рендеряться всі троє.
-      </p>
 
       <Exercise file="src/topics/05-rerender/Exercise.tsx">
         <MyExercise />

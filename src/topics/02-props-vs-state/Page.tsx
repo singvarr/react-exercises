@@ -1,7 +1,4 @@
-import { Demo } from '../../components/Demo'
 import { Exercise } from '../../components/Exercise'
-import { Parent } from './Demos'
-import source from './Demos.tsx?raw'
 import MyExercise from './Exercise'
 
 export default function Page() {
@@ -21,14 +18,8 @@ export default function Page() {
       </table>
       <p>
         Головна ідея: дані течуть <b>згори вниз</b>. Якщо дитині треба змінити щось у батька, батько передає їй
-        функцію-колбек як prop (<code>onRename</code> нижче). State одного компонента часто стає props для його дітей.
+        функцію-колбек як prop (наприклад, <code>onRename</code>). State одного компонента часто стає props для його дітей.
       </p>
-      <Demo title="Батько зі state, діти з props і власним state" source={source}>
-        <Parent />
-      </Demo>
-      <div className="note">
-        Зверни увагу: лайки в кожної картки свої (локальний state), а ім'я спільне — бо воно живе в батьку.
-      </div>
 
       <Exercise
         file="src/topics/02-props-vs-state/Exercise.tsx"

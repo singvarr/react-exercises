@@ -1,7 +1,4 @@
-import { Demo } from '../../components/Demo'
 import { Exercise } from '../../components/Exercise'
-import { ControlledInput, Counter, FrozenInput } from './Demos'
-import source from './Demos.tsx?raw'
 import MyExercise from './Exercise'
 
 export default function Page() {
@@ -18,9 +15,6 @@ export default function Page() {
         Звичайна змінна (<code>let count = 0</code>) так не працює: вона скидається при кожному рендері,
         і React не знає, що треба оновити екран.
       </p>
-      <Demo title="Лічильник на useState" source={source}>
-        <Counter />
-      </Demo>
 
       <h3>Контрольований input</h3>
       <p>
@@ -28,17 +22,11 @@ export default function Page() {
         <code>value</code> зі state і оновлюємо state в <code>onChange</code>. Так React завжди знає, що в полі,
         і ми можемо будь-коли змінити значення програмно (очистити, перетворити, провалідувати).
       </p>
-      <Demo title="Контрольований input">
-        <ControlledInput />
-      </Demo>
       <div className="note">
         Якщо передати <code>value</code> без <code>onChange</code>, поле не можна буде редагувати: React щоразу
         повертає туди значення зі state. Протилежність — <b>неконтрольований</b> input
         (<code>defaultValue</code> + <code>useRef</code>), коли значення живе в самому DOM.
       </div>
-      <Demo title="value без onChange — поле «замерзло»">
-        <FrozenInput />
-      </Demo>
 
       <Exercise
         file="src/topics/01-state/Exercise.tsx"

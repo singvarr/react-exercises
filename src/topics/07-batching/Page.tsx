@@ -1,7 +1,4 @@
-import { Demo } from '../../components/Demo'
 import { Exercise } from '../../components/Exercise'
-import { BatchingDemo } from './Demos'
-import source from './Demos.tsx?raw'
 import MyExercise from './Exercise'
 
 export default function Page() {
@@ -19,9 +16,6 @@ export default function Page() {
         <li>Відмовитися від batching можна через <code>flushSync</code> з <code>react-dom</code> — потрібно рідко,
           наприклад коли одразу після оновлення треба прочитати щось з DOM.</li>
       </ul>
-      <Demo title="Скільки рендерів дають 3 оновлення?" source={source}>
-        <BatchingDemo />
-      </Demo>
       <div className="note">
         Наслідок batching: state не оновлюється «посередині» обробника. Ось чому <code>setCount(count + 1)</code>
         двічі поспіль дає +1, а не +2 (див. сторінку «Правильне оновлення state»).

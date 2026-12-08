@@ -1,7 +1,4 @@
-import { Demo } from '../../components/Demo'
 import { Exercise } from '../../components/Exercise'
-import { ContextDemo } from './Demos'
-import source from './Demos.tsx?raw'
 import MyExercise from './Exercise'
 
 export default function Page() {
@@ -21,18 +18,15 @@ export default function Page() {
         Типові застосування: тема, мова, поточний користувач, налаштування. Часто Provider сам тримає
         <code>useState</code>, а в контекст кладе і значення, і функцію для його зміни.
       </p>
-      <Demo title="Тема через Context" source={source}>
-        <ContextDemo />
-      </Demo>
       <div className="note">
         Коли змінюється <code>value</code> провайдера, ре-рендеряться <b>всі</b> компоненти, які викликають
-        <code>useContext</code> цього контексту. Компоненти між ними (як <code>Toolbar</code>) — ні, якщо їх
+        <code>useContext</code> цього контексту. Проміжні компоненти — ні, якщо їх
         не зачепило щось інше.
       </div>
 
       <Exercise
         file="src/topics/03-context/Exercise.tsx"
-        solution={<p>Шаблон той самий, що в прикладі з темою: <code>createContext</code> → Provider з <code>useState</code> → хук <code>useLanguage</code> → у компонентах <code>dict[lang].title</code>.</p>}
+        solution={<p>Шаблон: <code>createContext</code> → Provider з <code>useState</code> → хук <code>useLanguage</code> → у компонентах <code>dict[lang].title</code>.</p>}
       >
         <MyExercise />
       </Exercise>
