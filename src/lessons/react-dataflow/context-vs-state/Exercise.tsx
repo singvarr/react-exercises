@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState } from "react";
 
 /**
  * ВПРАВА: вирішити, що в Context, а що в локальний state.
@@ -17,40 +17,48 @@ import { useState } from 'react'
  *  - Що станеться з продуктивністю, якщо покласти в контекст ВСЕ?
  */
 function Header({ cartCount }: { cartCount: number }) {
-  return <div className="box">🛒 У кошику: {cartCount}</div>
+    return (
+<div className="box">
+🛒 У кошику:
+{' '}{cartCount}</div>
+);
 }
 
 function ProductCard({ title, addToCart }: { title: string; addToCart: () => void }) {
-  const [expanded, setExpanded] = useState(false)
-  return (
-    <div className="box">
-      <b>{title}</b> <button onClick={() => setExpanded(!expanded)}>{expanded ? 'Згорнути' : 'Опис'}</button>
-      {expanded && <p>Дуже корисний товар.</p>}
-      <button onClick={addToCart}>Додати</button>
-    </div>
-  )
+    const [expanded, setExpanded] = useState(false);
+
+    return (
+        <div className="box">
+            <b>{title}</b>
+            {" "}
+            <button onClick={() => setExpanded(!expanded)}>{expanded ? "Згорнути" : "Опис"}</button>
+            {expanded && <p>Дуже корисний товар.</p>}
+            <button onClick={addToCart}>Додати</button>
+        </div>
+    );
 }
 
 function ProductList({ addToCart }: { addToCart: () => void }) {
-  return (
-    <>
-      <ProductCard title="Клавіатура" addToCart={addToCart} />
-      <ProductCard title="Мишка" addToCart={addToCart} />
-    </>
-  )
+    return (
+        <>
+            <ProductCard title="Клавіатура" addToCart={addToCart} />
+            <ProductCard title="Мишка" addToCart={addToCart} />
+        </>
+    );
 }
 
 function Main({ addToCart }: { addToCart: () => void }) {
-  return <ProductList addToCart={addToCart} />
+    return <ProductList addToCart={addToCart} />;
 }
 
 export default function Exercise() {
-  const [cartCount, setCartCount] = useState(0)
-  const addToCart = () => setCartCount(cartCount + 1)
-  return (
-    <div>
-      <Header cartCount={cartCount} />
-      <Main addToCart={addToCart} />
-    </div>
-  )
+    const [cartCount, setCartCount] = useState(0);
+    const addToCart = () => setCartCount(cartCount + 1);
+
+    return (
+        <div>
+            <Header cartCount={cartCount} />
+            <Main addToCart={addToCart} />
+        </div>
+    );
 }

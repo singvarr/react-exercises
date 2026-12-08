@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import { RenderBadge } from '../../../components/RenderBadge'
-import { useRenderCount } from '../../../hooks/useRenderCount'
+import { useState } from "react";
+import { RenderBadge } from "../../../components/RenderBadge";
+import { useRenderCount } from "../../../hooks/useRenderCount";
 
 /**
  * ВПРАВА: знайди зайві ре-рендери і прибери їх.
@@ -19,31 +19,40 @@ import { useRenderCount } from '../../../hooks/useRenderCount'
  *   компонент SearchBox. Чому тепер ExpensiveList не ре-рендериться навіть без memo?
  */
 function ExpensiveList({ onSelect }: { onSelect: (item: string) => void }) {
-  const renders = useRenderCount()
-  return (
-    <div className="box">
-      ExpensiveList <RenderBadge count={renders} />
-      <div>
-        {['Яблуко', 'Груша', 'Слива'].map((x) => (
-          <button key={x} onClick={() => onSelect(x)}>{x}</button>
-        ))}
-      </div>
-    </div>
-  )
+    const renders = useRenderCount();
+
+    return (
+        <div className="box">
+            ExpensiveList <RenderBadge count={renders} />
+            <div>
+                {["Яблуко", "Груша", "Слива"].map((x) => (
+                    <button key={x} onClick={() => onSelect(x)}>{x}</button>
+                ))}
+            </div>
+        </div>
+    );
 }
 
 export default function Exercise() {
-  const renders = useRenderCount()
-  const [query, setQuery] = useState('')
-  const [selected, setSelected] = useState<string | null>(null)
+    const renders = useRenderCount();
+    const [query, setQuery] = useState("");
+    const [selected, setSelected] = useState<string | null>(null);
 
-  const onSelect = (item: string) => setSelected(item)
+    const onSelect = (item: string) => setSelected(item);
 
-  return (
-    <div>
-      <div>Exercise <RenderBadge count={renders} /> обрано: {selected ?? '—'}</div>
-      <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Пошук" />
-      <ExpensiveList onSelect={onSelect} />
-    </div>
-  )
+    return (
+        <div>
+            <div>
+                Exercise
+{" "}
+<RenderBadge count={renders} />
+                {" "}
+                обрано:
+{" "}
+{selected ?? "—"}
+</div>
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Пошук" />
+            <ExpensiveList onSelect={onSelect} />
+        </div>
+    );
 }

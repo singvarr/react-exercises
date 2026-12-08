@@ -10,13 +10,13 @@
  * 5. Після натискання кнопки покажи alert з email і очисти обидва поля.
  */
 export default function Exercise() {
-  return (
-    <form onSubmit={(e) => e.preventDefault()}>
-      <div className="row">
-        <input placeholder="email" />
-        <input placeholder="пароль" type="password" />
-        <button type="submit">Зареєструватися</button>
-      </div>
-    </form>
-  )
+    return (
+        <form onSubmit={(e) => e.preventDefault()}>
+            <div className="row">
+                <input placeholder="email" />
+                <input placeholder="пароль" type="password" />
+                <button type="submit">Зареєструватися</button>
+            </div>
+        </form>
+    );
 }

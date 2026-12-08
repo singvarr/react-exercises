@@ -9,32 +9,32 @@
  * 5. Зверни увагу: Layout НЕ повинен отримувати жодних props про мову.
  */
 const dict = {
-  uk: { title: 'Вітаємо!', footer: 'Усі права захищені', switch: 'Switch to English' },
-  en: { title: 'Welcome!', footer: 'All rights reserved', switch: 'Перемкнути на українську' },
-}
+    uk: { title: "Вітаємо!", footer: "Усі права захищені", switch: "Switch to English" },
+    en: { title: "Welcome!", footer: "All rights reserved", switch: "Перемкнути на українську" }
+};
 
 function Header() {
-  return <h4>{dict.uk.title}</h4>
+    return <h4>{dict.uk.title}</h4>;
 }
 
 function Footer() {
-  return <small>{dict.uk.footer}</small>
+    return <small>{dict.uk.footer}</small>;
 }
 
 function LangSwitcher() {
-  return <button>{dict.uk.switch}</button>
+    return <button>{dict.uk.switch}</button>;
 }
 
 function Layout() {
-  return (
-    <div className="box">
-      <Header />
-      <LangSwitcher />
-      <div><Footer /></div>
-    </div>
-  )
+    return (
+        <div className="box">
+            <Header />
+            <LangSwitcher />
+            <div><Footer /></div>
+        </div>
+    );
 }
 
 export default function Exercise() {
-  return <Layout />
+    return <Layout />;
 }

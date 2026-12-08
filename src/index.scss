@@ -52,7 +52,8 @@ details summary {
   margin: 8px 0;
 }
 
-button {
+// :not(.Mui…) — щоб глобальні стилі не ламали MUI-компоненти
+button:not(.MuiButtonBase-root) {
   font: inherit;
   padding: 4px 12px;
   border-radius: 6px;
@@ -71,8 +72,8 @@ button {
   }
 }
 
-input,
-select {
+input:not(.MuiInputBase-input),
+select:not(.MuiInputBase-input) {
   font: inherit;
   padding: 4px 8px;
   border-radius: 6px;

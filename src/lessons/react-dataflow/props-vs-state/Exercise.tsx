@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState } from "react";
 
 /**
  * ВПРАВА: "підняття стану" (lifting state up).
@@ -14,20 +14,24 @@ import { useState } from 'react'
  *
  * Питання на подумати: де тепер "джерело правди"? Що з цього props, а що state?
  */
-function TemperatureInput({ scale }: { scale: 'C' | 'F' }) {
-  const [value, setValue] = useState('')
-  return (
-    <label className="row">
-      °{scale}: <input value={value} onChange={(e) => setValue(e.target.value)} />
-    </label>
-  )
+function TemperatureInput({ scale }: { scale: "C" | "F" }) {
+    const [value, setValue] = useState("");
+
+    return (
+        <label className="row">
+            °{scale}
+            :
+{" "}
+<input value={value} onChange={(e) => setValue(e.target.value)} />
+        </label>
+    );
 }
 
 export default function Exercise() {
-  return (
-    <div>
-      <TemperatureInput scale="C" />
-      <TemperatureInput scale="F" />
-    </div>
-  )
+    return (
+        <div>
+            <TemperatureInput scale="C" />
+            <TemperatureInput scale="F" />
+        </div>
+    );
 }

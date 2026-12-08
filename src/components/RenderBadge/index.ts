@@ -1,1 +1,1 @@
-export { RenderBadge } from './RenderBadge'
+export { RenderBadge } from "./RenderBadge";
