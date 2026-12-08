@@ -19,10 +19,7 @@ function TemperatureInput({ scale }: { scale: "C" | "F" }) {
 
     return (
         <label className="row">
-            °{scale}
-            :
-{" "}
-<input value={value} onChange={(e) => setValue(e.target.value)} />
+            °{scale}: <input value={value} onChange={(e) => setValue(e.target.value)} />
         </label>
     );
 }

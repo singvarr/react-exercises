@@ -1,10 +1,9 @@
 .layout {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  min-height: 100vh;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
 
-  &__main {
-    padding: 32px 40px 80px;
-    max-width: 980px;
-  }
+    &__main {
+        min-width: 0;
+    }
 }

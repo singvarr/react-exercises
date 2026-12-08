@@ -80,6 +80,11 @@ select:not(.MuiInputBase-input) {
   border: 1px solid var(--border);
 }
 
+// Звичайна сторінка (не вправа) з відступами
+.page {
+  padding: 32px 40px;
+}
+
 // Утилітарні класи, які використовуються в прикладах і вправах (src/topics)
 .note {
   background: #eaf2ff;

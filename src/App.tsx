@@ -11,11 +11,8 @@ export default function App() {
                     <Route key={path} path={`/${path}`} element={<Page />} />
                 ))}
                 <Route
-path="*" element={(
-<p>
-Сторінку не знайдено.
-{' '}<Link to="/">На головну</Link></p>
-)}
+                    path="*"
+                    element={<p className="page">Сторінку не знайдено. <Link to="/">На головну</Link></p>}
                 />
             </Routes>
         </Layout>

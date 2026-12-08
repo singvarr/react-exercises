@@ -43,14 +43,8 @@ export default function Exercise() {
     return (
         <div>
             <div>
-                Exercise
-{" "}
-<RenderBadge count={renders} />
-                {" "}
-                обрано:
-{" "}
-{selected ?? "—"}
-</div>
+                Exercise <RenderBadge count={renders} /> обрано: {selected ?? "—"}
+            </div>
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Пошук" />
             <ExpensiveList onSelect={onSelect} />
         </div>

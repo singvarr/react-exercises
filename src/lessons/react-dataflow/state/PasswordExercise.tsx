@@ -13,7 +13,7 @@ export default function PasswordExercise() {
     const [password, setPassword] = useState("");
 
     return (
-        <div>
+        <form onSubmit={(e) => e.preventDefault()}>
             {/* Input group: поле і кнопка стоять впритул, як input-group у Bootstrap */}
             <Stack direction="row">
                 <PasswordInput
@@ -38,6 +38,10 @@ export default function PasswordExercise() {
                     <li key={c}>{c}</li>
                 ))}
             </ul>
-        </div>
+
+            <Button type="submit" variant="contained">
+                Submit
+            </Button>
+        </form>
     );
 }

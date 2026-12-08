@@ -27,16 +27,31 @@ export default function Exercise() {
 
     return (
         <div>
-            <p>
-                count =
-{" "}
-{count} 
-                {" "}
-                <RenderBadge count={renders} />
-            </p>
-            <button onClick={() => { setCount(count + 1); setCount(count + 1); }}>1</button>
-            <button onClick={() => { setCount((c) => c + 1); setCount((c) => c + 1); }}>2</button>
-            <button onClick={() => { flushSync(() => setCount((c) => c + 1)); setCount((c) => c + 1); }}>3</button>
+            <p>count = {count} <RenderBadge count={renders} /></p>
+            <button
+                onClick={() => {
+                    setCount(count + 1);
+                    setCount(count + 1);
+                }}
+            >
+                1
+            </button>
+            <button
+                onClick={() => {
+                    setCount((c) => c + 1);
+                    setCount((c) => c + 1);
+                }}
+            >
+                2
+            </button>
+            <button
+                onClick={() => {
+                    flushSync(() => setCount((c) => c + 1));
+                    setCount((c) => c + 1);
+                }}
+            >
+                3
+            </button>
             <button
                 onClick={() => {
                     setItems([...items, "Елемент " + (items.length + 1)]);
@@ -44,7 +59,7 @@ export default function Exercise() {
                 }}
             >
                 4: додати і виміряти
-      </button>
+            </button>
             <ul ref={setListEl}>
                 {items.map((x) => <li key={x}>{x}</li>)}
             </ul>

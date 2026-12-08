@@ -17,11 +17,7 @@ import { useState } from "react";
  *  - Що станеться з продуктивністю, якщо покласти в контекст ВСЕ?
  */
 function Header({ cartCount }: { cartCount: number }) {
-    return (
-<div className="box">
-🛒 У кошику:
-{' '}{cartCount}</div>
-);
+    return <div className="box">🛒 У кошику: {cartCount}</div>;
 }
 
 function ProductCard({ title, addToCart }: { title: string; addToCart: () => void }) {
