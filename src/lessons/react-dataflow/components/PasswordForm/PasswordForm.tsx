@@ -1,5 +1,4 @@
 // @ts-nocheck -- типи прибрано навмисно: додати їх — завдання вправи. Прибери цей рядок, коли почнеш.
-import { useState } from "react";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 // import DoneIcon from "@mui/icons-material/Done";
@@ -14,22 +13,17 @@ const constraints = [
 ];
 
 export function PasswordForm() {
-    const [password, setPassword] = useState("");
-
     return (
         <form className="password-form" onSubmit={(e) => e.preventDefault()}>
             <Stack direction="row">
                 <PasswordInput
                     label="Password"
                     size="small"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
                     sx={{ "& .MuiOutlinedInput-root": { borderTopRightRadius: 0, borderBottomRightRadius: 0 } }}
                 />
                 <Button
                     variant="outlined"
                     size="small"
-                    onClick={() => setPassword("")}
                     sx={{ borderTopLeftRadius: 0, borderBottomLeftRadius: 0, ml: "-1px" }}
                 >
                     Reset

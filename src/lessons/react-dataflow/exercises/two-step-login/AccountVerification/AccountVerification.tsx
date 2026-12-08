@@ -9,7 +9,18 @@ const CODE_LENGTH = 4;
 
 export function AccountVerification() {
     const inputsRef = useRef<(HTMLInputElement | null)[]>([]);
-    const focusNext = (index: number) => inputsRef.current[index + 1]?.focus();
+    const submitRef = useRef<HTMLButtonElement | null>(null);
+
+    const focusNext = (index: number) => {
+        const isLast = index >= CODE_LENGTH - 1;
+
+        if (isLast) {
+            submitRef.current?.focus();
+            return;
+        }
+
+        inputsRef.current[index + 1]?.focus();
+    };
 
     return (
         <form className="account-verification" onSubmit={(e) => e.preventDefault()}>
@@ -37,7 +48,7 @@ export function AccountVerification() {
                 ))}
             </Stack>
 
-            <Button type="submit" variant="contained" size="small" className="account-verification__submit">
+            <Button ref={submitRef} type="submit" variant="contained" size="small" className="account-verification__submit">
                 Submit
             </Button>
         </form>
