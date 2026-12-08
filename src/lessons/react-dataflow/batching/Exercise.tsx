@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { flushSync } from 'react-dom'
-import { RenderBadge } from '../../components/RenderBadge'
-import { useRenderCount } from '../../hooks/useRenderCount'
+import { RenderBadge } from '../../../components/RenderBadge'
+import { useRenderCount } from '../../../hooks/useRenderCount'
 
 /**
  * ВПРАВА (додаткова): передбач кількість рендерів.

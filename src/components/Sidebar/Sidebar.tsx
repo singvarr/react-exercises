@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
-import { topics } from '../../topics'
+import { topics } from '../../lessons'
 import './Sidebar.scss'
 
 export function Sidebar() {

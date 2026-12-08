@@ -1,6 +1,6 @@
 import { Link, Route, Routes } from 'react-router-dom'
 import { Home, Layout } from './components'
-import { topics } from './topics'
+import { topics } from './lessons'
 
 export default function App() {
   return (

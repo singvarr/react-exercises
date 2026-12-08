@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { topics } from '../../topics'
+import { LESSON_DIR } from '../../config'
+import { topics } from '../../lessons'
 import './Home.scss'
 
 export function Home() {
@@ -7,7 +8,7 @@ export function Home() {
     <>
       <h2>React: базові питання та вправи</h2>
       <p>
-        Кожна сторінка — одне питання. Там є коротке пояснення і вправа. Вправи лежать у файлах <code>src/topics/*/Exercise.tsx</code>: редагуй їх, а сторінка
+        Кожна сторінка — одне питання. Там є коротке пояснення і вправа. Вправи лежать у файлах <code>{`${LESSON_DIR}/*/Exercise.tsx`}</code>: редагуй їх, а сторінка
         оновиться сама.
       </p>
       <ol className="home__list">

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { RenderBadge } from '../../components/RenderBadge'
-import { useRenderCount } from '../../hooks/useRenderCount'
+import { RenderBadge } from '../../../components/RenderBadge'
+import { useRenderCount } from '../../../hooks/useRenderCount'
 
 /**
  * ВПРАВА: знайди зайві ре-рендери і прибери їх.
