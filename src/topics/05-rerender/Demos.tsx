@@ -1,5 +1,6 @@
 import { memo, useState } from 'react'
-import { RenderBadge, useRenderCount } from '../../components/ui'
+import { RenderBadge } from '../../components/RenderBadge'
+import { useRenderCount } from '../../hooks/useRenderCount'
 
 // Звичайна дитина: рендериться щоразу, коли рендериться батько
 function Child({ label }: { label: string }) {

@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { RenderBadge, useRenderCount } from '../../components/ui'
+import { RenderBadge } from '../../components/RenderBadge'
+import { useRenderCount } from '../../hooks/useRenderCount'
 
 // ── Варіант А: звичайний state + prop drilling ─────────────────────────
 export function DrillingApp() {

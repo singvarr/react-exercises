@@ -1,0 +1,1 @@
+export { RenderBadge } from './RenderBadge'

@@ -1,4 +1,5 @@
-import { Demo, Exercise } from '../../components/ui'
+import { Demo } from '../../components/Demo'
+import { Exercise } from '../../components/Exercise'
 import { ContextDemo } from './Demos'
 import source from './Demos.tsx?raw'
 import MyExercise from './Exercise'
