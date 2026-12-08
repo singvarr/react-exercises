@@ -1,0 +1,14 @@
+.shop {
+    max-width: 720px;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+    }
+
+    &__divider {
+        margin: 24px 0 8px;
+    }
+}

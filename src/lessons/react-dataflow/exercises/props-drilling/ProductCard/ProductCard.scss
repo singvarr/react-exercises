@@ -1,0 +1,13 @@
+.product-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    &__title {
+        font-weight: 600;
+    }
+
+    &__quantity {
+        margin-top: 8px;
+    }
+}
