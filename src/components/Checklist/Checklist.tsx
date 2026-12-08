@@ -1,28 +1,27 @@
+import clsx from "clsx";
 import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormGroup from "@mui/material/FormGroup";
-import CheckIcon from "@mui/icons-material/Check";
+import { Checkmark } from "../Checkmark";
+
 import "./Checklist.scss";
 
-type ChecklistProps = { items: string[] };
+type ChecklistProps = { items: string[]; className?: string };
 
-/** Список завдань з чекбоксами. Неконтрольований: стан кожного чекбокса живе в самому чекбоксі. */
-export function Checklist({ items }: ChecklistProps) {
+export function Checklist({ items, className }: ChecklistProps) {
     return (
-        <FormGroup className="checklist">
+        <FormGroup className={clsx("checklist", className)}>
             {items.map((item) => (
                 <FormControlLabel
                     key={item}
                     className="checklist__item"
+                    sx={{ alignItems: "flex-start" }}
                     label={item}
                     control={(
                         <Checkbox
-                            icon={<span className="checklist__box" />}
-                            checkedIcon={(
-                                <span className="checklist__box checklist__box--checked">
-                                    <CheckIcon fontSize="inherit" />
-                                </span>
-                            )}
+                            sx={{ pt: "2px" }}
+                            icon={<Checkmark checked={false} />}
+                            checkedIcon={<Checkmark checked />}
                         />
                     )}
                 />

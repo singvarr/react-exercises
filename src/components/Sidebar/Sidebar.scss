@@ -11,7 +11,7 @@
     color: var(--accent);
     text-decoration: none;
 
-    &.active {
+    &.sidebar__link--active {
       font-weight: 600;
       color: #1f2328;
     }

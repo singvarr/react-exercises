@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { ReactNode } from "react";
 import { Checklist } from "../Checklist";
 import "./Exercise.scss";
@@ -5,12 +6,13 @@ import "./Exercise.scss";
 type ExerciseProps = {
     title?: string;
     checklist?: string[];
+    className?: string;
     children: ReactNode;
 };
 
-export function Exercise({ title, checklist = [], children }: ExerciseProps) {
+export function Exercise({ title, checklist = [], className, children }: ExerciseProps) {
     return (
-        <div className="exercise">
+        <div className={clsx("exercise", className)}>
             <section className="exercise__main">
                 {title && <h2>{title}</h2>}
                 {children}

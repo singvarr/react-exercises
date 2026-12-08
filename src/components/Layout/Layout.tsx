@@ -1,10 +1,13 @@
+import clsx from "clsx";
 import type { ReactNode } from "react";
 import { Sidebar } from "../Sidebar";
 import "./Layout.scss";
 
-export function Layout({ children }: { children: ReactNode }) {
+type LayoutProps = { className?: string; children: ReactNode };
+
+export function Layout({ className, children }: LayoutProps) {
     return (
-        <div className="layout">
+        <div className={clsx("layout", className)}>
             <Sidebar />
             <main className="layout__main">{children}</main>
         </div>
