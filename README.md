@@ -1,4 +1,4 @@
-# React: вправи для Євгена
+# React
 
 Навчальний застосунок: 7 сторінок (state і контрольований input, props vs state, context,
 context vs state, що викликає ре-рендер, правильне оновлення state, batching).
