@@ -4,13 +4,15 @@ import { Checklist } from "../Checklist";
 import "./Exercise.scss";
 
 type ExerciseProps = {
+    lessonId: string;
+    exerciseName: string;
     title?: string;
     checklist?: string[];
     className?: string;
     children: ReactNode;
 };
 
-export function Exercise({ title, checklist = [], className, children }: ExerciseProps) {
+export function Exercise({ lessonId, exerciseName, title, checklist = [], className, children }: ExerciseProps) {
     return (
         <div className={clsx("exercise", className)}>
             <section className="exercise__main">
@@ -19,7 +21,7 @@ export function Exercise({ title, checklist = [], className, children }: Exercis
             </section>
             <aside className="exercise__checklist">
                 <h3>Чекліст</h3>
-                <Checklist items={checklist} />
+                <Checklist lessonId={lessonId} exerciseName={exerciseName} items={checklist} />
             </aside>
         </div>
     );
