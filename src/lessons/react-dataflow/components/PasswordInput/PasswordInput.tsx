@@ -11,6 +11,8 @@ export function PasswordInput({
   className,
   slotProps,
   size,
+  value,
+  onChange,
   ...props
 }) {
   return (
@@ -35,6 +37,8 @@ export function PasswordInput({
           ),
         },
       }}
+      onChange={onChange}
+      value={value}
     />
   );
 }
