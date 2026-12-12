@@ -14,6 +14,10 @@ const constraints = [
 
 export function PasswordForm() {
   const [password, setPassword] = useState<string>("");
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+  const handleToggleVisibility = () => {
+    setShowPassword((prev) => !prev);
+  };
 
   return (
     <form className="password-form" onSubmit={(e) => e.preventDefault()}>
@@ -29,6 +33,8 @@ export function PasswordForm() {
           }}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          showPassword={showPassword}
+          onToggleVisibility={handleToggleVisibility}
         />
         <Button
           variant="outlined"
