@@ -2,6 +2,8 @@ import * as yup from "yup";
 import { ApiRouter } from "../common/openapi/api-router";
 import { errorResponseSchema } from "../common/openapi/registry";
 import { idParamsSchema } from "../common/schemas";
+import { bookSchema } from "../books/book.schemas";
+import { bookService } from "../books/book.service";
 import { authorSchema, createAuthorSchema, updateAuthorSchema } from "./author.schemas";
 import { authorService } from "./author.service";
 
@@ -29,6 +31,18 @@ authorsRouter.get(
   },
   async (req, res) => {
     res.json(await authorService.findById(req.params.id));
+  },
+);
+
+authorsRouter.get(
+  "/:id/books",
+  {
+    summary: "List author's books",
+    params: idParamsSchema,
+    responses: { 200: { description: "Books of the author", schema: yup.array(bookSchema) }, 404: notFound },
+  },
+  async (req, res) => {
+    res.json(await bookService.findByAuthor(req.params.id));
   },
 );
 

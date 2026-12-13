@@ -20,6 +20,12 @@ class BookService {
     });
   }
 
+  /** Books of one author; 404 if the author doesn't exist (unlike the list filter). */
+  async findByAuthor(authorId: number) {
+    await authorService.findById(authorId);
+    return this.findAll({ authorId });
+  }
+
   async findById(id: number) {
     const book = await this.repo.findOne({
       where: { id },
