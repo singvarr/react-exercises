@@ -13,7 +13,8 @@
     "migration:run": "tsx node_modules/typeorm/cli.js migration:run -d src/data-source.ts",
     "migration:revert": "tsx node_modules/typeorm/cli.js migration:revert -d src/data-source.ts",
     "migration:show": "tsx node_modules/typeorm/cli.js migration:show -d src/data-source.ts",
-    "seed": "tsx src/scripts/seed.ts"
+    "seed": "tsx src/scripts/seed.ts",
+    "db:studio": "studio db.sqlite --log"
   },
   "keywords": [],
   "author": "",
@@ -28,6 +29,7 @@
     "yup": "^1.7.1"
   },
   "devDependencies": {
+    "@outerbase/studio": "^0.2.7",
     "@types/better-sqlite3": "^9.6.0",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",

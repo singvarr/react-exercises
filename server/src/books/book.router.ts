@@ -1,4 +1,5 @@
 import * as yup from "yup";
+import { HttpStatus } from "../common/http-status";
 import { ApiRouter } from "../common/openapi/api-router";
 import { errorResponseSchema } from "../common/openapi/registry";
 import { idParamsSchema } from "../common/schemas";
@@ -15,7 +16,7 @@ booksRouter.get(
   {
     summary: "List books",
     query: listBooksQuerySchema,
-    responses: { 200: { description: "Books", schema: yup.array(bookSchema) } },
+    responses: { [HttpStatus.OK]: { description: "Books", schema: yup.array(bookSchema) } },
   },
   async (req, res) => {
     res.json(await bookService.findAll(req.query));
@@ -27,7 +28,7 @@ booksRouter.get(
   {
     summary: "Get book by id",
     params: idParamsSchema,
-    responses: { 200: { description: "Book", schema: bookSchema }, 404: notFound },
+    responses: { [HttpStatus.OK]: { description: "Book", schema: bookSchema }, [HttpStatus.NotFound]: notFound },
   },
   async (req, res) => {
     res.json(await bookService.findById(req.params.id));
@@ -39,10 +40,10 @@ booksRouter.post(
   {
     summary: "Create book",
     body: createBookSchema,
-    responses: { 201: { description: "Created", schema: bookSchema }, 409: isbnConflict },
+    responses: { [HttpStatus.Created]: { description: "Created", schema: bookSchema }, [HttpStatus.Conflict]: isbnConflict },
   },
   async (req, res) => {
-    res.status(201).json(await bookService.create(req.body));
+    res.status(HttpStatus.Created).json(await bookService.create(req.body));
   },
 );
 
@@ -52,7 +53,7 @@ booksRouter.patch(
     summary: "Update book",
     params: idParamsSchema,
     body: updateBookSchema,
-    responses: { 200: { description: "Updated", schema: bookSchema }, 404: notFound, 409: isbnConflict },
+    responses: { [HttpStatus.OK]: { description: "Updated", schema: bookSchema }, [HttpStatus.NotFound]: notFound, [HttpStatus.Conflict]: isbnConflict },
   },
   async (req, res) => {
     res.json(await bookService.update(req.params.id, req.body));
@@ -64,10 +65,10 @@ booksRouter.delete(
   {
     summary: "Delete book",
     params: idParamsSchema,
-    responses: { 204: { description: "Deleted" }, 404: notFound },
+    responses: { [HttpStatus.NoContent]: { description: "Deleted" }, [HttpStatus.NotFound]: notFound },
   },
   async (req, res) => {
     await bookService.remove(req.params.id);
-    res.status(204).end();
+    res.status(HttpStatus.NoContent).end();
   },
 );

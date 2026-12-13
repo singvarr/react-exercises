@@ -1,4 +1,5 @@
 import * as yup from "yup";
+import { HttpStatus } from "../common/http-status";
 import { ApiRouter } from "../common/openapi/api-router";
 import { errorResponseSchema } from "../common/openapi/registry";
 import { idParamsSchema } from "../common/schemas";
@@ -15,7 +16,7 @@ authorsRouter.get(
   "/",
   {
     summary: "List authors",
-    responses: { 200: { description: "Authors", schema: yup.array(authorSchema) } },
+    responses: { [HttpStatus.OK]: { description: "Authors", schema: yup.array(authorSchema) } },
   },
   async (_req, res) => {
     res.json(await authorService.findAll());
@@ -27,7 +28,7 @@ authorsRouter.get(
   {
     summary: "Get author by id",
     params: idParamsSchema,
-    responses: { 200: { description: "Author", schema: authorSchema }, 404: notFound },
+    responses: { [HttpStatus.OK]: { description: "Author", schema: authorSchema }, [HttpStatus.NotFound]: notFound },
   },
   async (req, res) => {
     res.json(await authorService.findById(req.params.id));
@@ -39,7 +40,7 @@ authorsRouter.get(
   {
     summary: "List author's books",
     params: idParamsSchema,
-    responses: { 200: { description: "Books of the author", schema: yup.array(bookSchema) }, 404: notFound },
+    responses: { [HttpStatus.OK]: { description: "Books of the author", schema: yup.array(bookSchema) }, [HttpStatus.NotFound]: notFound },
   },
   async (req, res) => {
     res.json(await bookService.findByAuthor(req.params.id));
@@ -51,10 +52,10 @@ authorsRouter.post(
   {
     summary: "Create author",
     body: createAuthorSchema,
-    responses: { 201: { description: "Created", schema: authorSchema } },
+    responses: { [HttpStatus.Created]: { description: "Created", schema: authorSchema } },
   },
   async (req, res) => {
-    res.status(201).json(await authorService.create(req.body));
+    res.status(HttpStatus.Created).json(await authorService.create(req.body));
   },
 );
 
@@ -64,7 +65,7 @@ authorsRouter.patch(
     summary: "Update author",
     params: idParamsSchema,
     body: updateAuthorSchema,
-    responses: { 200: { description: "Updated", schema: authorSchema }, 404: notFound },
+    responses: { [HttpStatus.OK]: { description: "Updated", schema: authorSchema }, [HttpStatus.NotFound]: notFound },
   },
   async (req, res) => {
     res.json(await authorService.update(req.params.id, req.body));
@@ -78,13 +79,13 @@ authorsRouter.delete(
     description: "Fails with 409 if the author still has books.",
     params: idParamsSchema,
     responses: {
-      204: { description: "Deleted" },
-      404: notFound,
-      409: { description: "Author has books", schema: errorResponseSchema },
+      [HttpStatus.NoContent]: { description: "Deleted" },
+      [HttpStatus.NotFound]: notFound,
+      [HttpStatus.Conflict]: { description: "Author has books", schema: errorResponseSchema },
     },
   },
   async (req, res) => {
     await authorService.remove(req.params.id);
-    res.status(204).end();
+    res.status(HttpStatus.NoContent).end();
   },
 );

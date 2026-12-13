@@ -1,5 +1,6 @@
 import { convertSchema } from "@sodaru/yup-to-json-schema";
 import * as yup from "yup";
+import { HttpStatus } from "../http-status";
 
 export type HttpMethod = "get" | "post" | "put" | "patch" | "delete";
 
@@ -15,7 +16,7 @@ export interface OperationDoc {
   params?: yup.AnyObjectSchema;
   query?: yup.AnyObjectSchema;
   body?: yup.AnyObjectSchema;
-  responses: Record<number, ResponseDoc>;
+  responses: Partial<Record<HttpStatus, ResponseDoc>>;
 }
 
 export const errorResponseSchema = yup.object({
@@ -74,8 +75,8 @@ export function buildOpenApiDocument(info: { title: string; version: string; des
 
   for (const { method, path, doc } of operations) {
     const responses = { ...doc.responses };
-    if ((doc.params || doc.query || doc.body) && !responses[400]) {
-      responses[400] = { description: "Validation failed", schema: errorResponseSchema };
+    if ((doc.params || doc.query || doc.body) && !responses[HttpStatus.BadRequest]) {
+      responses[HttpStatus.BadRequest] = { description: "Validation failed", schema: errorResponseSchema };
     }
 
     const parameters = [...toParameters(doc.params, "path"), ...toParameters(doc.query, "query")];

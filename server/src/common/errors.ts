@@ -1,3 +1,5 @@
+import { HttpStatus } from "./http-status";
+
 export interface ValidationIssue {
   in: "params" | "query" | "body";
   path?: string;
@@ -17,24 +19,24 @@ export class HttpError extends Error {
 
 export class BadRequestError extends HttpError {
   constructor(message = "Bad request", details?: unknown) {
-    super(400, message, details);
+    super(HttpStatus.BadRequest, message, details);
   }
 }
 
 export class RequestValidationError extends HttpError {
   constructor(readonly issues: ValidationIssue[]) {
-    super(400, "Validation failed", issues);
+    super(HttpStatus.BadRequest, "Validation failed", issues);
   }
 }
 
 export class NotFoundError extends HttpError {
   constructor(message = "Not found") {
-    super(404, message);
+    super(HttpStatus.NotFound, message);
   }
 }
 
 export class ConflictError extends HttpError {
   constructor(message = "Conflict") {
-    super(409, message);
+    super(HttpStatus.Conflict, message);
   }
 }
