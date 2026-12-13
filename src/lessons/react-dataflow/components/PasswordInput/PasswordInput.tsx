@@ -4,7 +4,7 @@ import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
 import Visibility from "@mui/icons-material/Visibility";
-// import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import "./PasswordInput.scss";
 
 export function PasswordInput({
@@ -13,6 +13,8 @@ export function PasswordInput({
   size,
   value,
   onChange,
+  showPassword,
+  onToggleVisibility,
   ...props
 }) {
   return (
@@ -20,7 +22,7 @@ export function PasswordInput({
       {...props}
       size={size}
       className={clsx("password-input", className)}
-      type="password"
+      type={showPassword ? "text" : "password"}
       slotProps={{
         ...slotProps,
         input: {
@@ -28,10 +30,11 @@ export function PasswordInput({
             <InputAdornment position="end">
               <IconButton
                 onMouseDown={(e) => e.preventDefault()}
+                onClick={onToggleVisibility}
                 edge="end"
                 size={size}
               >
-                <Visibility />
+                {showPassword ? <VisibilityOff /> : <Visibility />}
               </IconButton>
             </InputAdornment>
           ),
