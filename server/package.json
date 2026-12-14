@@ -1,0 +1,40 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typeorm": "tsx node_modules/typeorm/cli.js",
+    "migration:generate": "tsx node_modules/typeorm/cli.js migration:generate -d src/data-source.ts",
+    "migration:create": "tsx node_modules/typeorm/cli.js migration:create",
+    "migration:run": "tsx node_modules/typeorm/cli.js migration:run -d src/data-source.ts",
+    "migration:revert": "tsx node_modules/typeorm/cli.js migration:revert -d src/data-source.ts",
+    "migration:show": "tsx node_modules/typeorm/cli.js migration:show -d src/data-source.ts",
+    "seed": "tsx src/scripts/seed.ts",
+    "db:studio": "studio db.sqlite --log"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@sodaru/yup-to-json-schema": "^2.0.1",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "reflect-metadata": "^0.2.2",
+    "swagger-ui-express": "^5.0.1",
+    "typeorm": "^1.1.4",
+    "yup": "^1.7.1"
+  },
+  "devDependencies": {
+    "@outerbase/studio": "^0.2.7",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/swagger-ui-express": "^4.1.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

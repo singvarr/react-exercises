@@ -1,17 +1,5 @@
 .promo-code {
-    background: transparent;
-
-    // прибираємо лінію-розділювач, яку MUI малює над Accordion
-    &::before {
-        display: none;
-    }
-
-    &__summary {
-        padding: 0;
-        color: var(--accent);
-    }
-
-    &__details {
-        padding: 0 0 8px;
+    &__title {
+        font-weight: 600;
     }
 }
