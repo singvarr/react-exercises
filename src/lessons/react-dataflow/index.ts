@@ -2,6 +2,7 @@ import type { Topic } from "../types";
 import BasicStatePage from "./exercises/basic-state/Page";
 import TwoStepLoginPage from "./exercises/two-step-login/Page";
 import PropsDrillingPage from "./exercises/props-drilling/Page";
+import BlogPage from "./exercises/blog/Page";
 
 export const topics: Topic[] = [
     {
@@ -21,5 +22,11 @@ export const topics: Topic[] = [
         title: "Props drilling",
         question: "Як передати state з верхнього компонента в найглибший через props?",
         Page: PropsDrillingPage
+    },
+    {
+        path: "blog",
+        title: "Blog: рефакторинг потоку даних",
+        question: "Як прибрати зайвий props drilling, зворотний потік даних і state для похідних даних?",
+        Page: BlogPage
     }
 ];

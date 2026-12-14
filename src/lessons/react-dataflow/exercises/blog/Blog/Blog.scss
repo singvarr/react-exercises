@@ -1,0 +1,14 @@
+.blog {
+    max-width: 720px;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+    }
+
+    &__found {
+        margin: 8px 0 16px;
+    }
+}
