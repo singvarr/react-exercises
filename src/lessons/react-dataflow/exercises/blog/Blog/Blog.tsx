@@ -29,7 +29,7 @@ export function Blog() {
                 <Chip icon={<FavoriteIcon />} label={`${totalLikes} likes`} color="secondary" variant="outlined" />
             </header>
 
-            <SearchBar query={query} onQueryChange={setQuery} />
+            <SearchBar query={query} onQueryChange={(e) => setQuery(e.target.value)} />
 
             <Typography variant="body2" color="text.secondary" className="blog__found">
                 Found posts: {foundCount}

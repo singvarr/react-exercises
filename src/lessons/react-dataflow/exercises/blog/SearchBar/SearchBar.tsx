@@ -1,8 +1,9 @@
+import type { ChangeEvent } from "react";
 import TextField from "@mui/material/TextField";
 
 type SearchBarProps = {
     query: string;
-    onQueryChange: (query: string) => void;
+    onQueryChange: (e: ChangeEvent<HTMLInputElement>) => void;
 };
 
 export function SearchBar({ query, onQueryChange }: SearchBarProps) {
@@ -12,7 +13,7 @@ export function SearchBar({ query, onQueryChange }: SearchBarProps) {
             size="small"
             label="Search by title"
             value={query}
-            onChange={(e) => onQueryChange(e.target.value)}
+            onChange={onQueryChange}
         />
     );
 }
