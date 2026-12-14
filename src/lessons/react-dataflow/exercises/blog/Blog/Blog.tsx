@@ -8,41 +8,51 @@ import { PostList } from "../PostList";
 import "./Blog.scss";
 
 export function Blog() {
-    const [query, setQuery] = useState("");
-    const [foundCount, setFoundCount] = useState(posts.length);
-    const [expandedPostId, setExpandedPostId] = useState<number | null>(null);
-    const [likes, setLikes] = useState<Record<number, number>>({});
-    const [totalLikes, setTotalLikes] = useState(0);
+  const [query, setQuery] = useState("");
+  const [foundCount, setFoundCount] = useState(posts.length);
+  const [expandedPostId, setExpandedPostId] = useState<number | null>(null);
+  const [likes, setLikes] = useState<Record<number, number>>({});
+  const [totalLikes, setTotalLikes] = useState(0);
 
-    useEffect(() => {
-        setTotalLikes(Object.values(likes).reduce((sum, count) => sum + count, 0));
-    }, [likes]);
+  useEffect(() => {
+    setTotalLikes(Object.values(likes).reduce((sum, count) => sum + count, 0));
+  }, [likes]);
 
-    const handleLikesChange = useCallback((postId: number, count: number) => {
-        setLikes((prev) => ({ ...prev, [postId]: count }));
-    }, []);
+  const handleLikesChange = useCallback((postId: number, count: number) => {
+    setLikes((prev) => ({ ...prev, [postId]: count }));
+  }, []);
 
-    return (
-        <div className="blog">
-            <header className="blog__header">
-                <Typography variant="h6" component="h3">Dev notes</Typography>
-                <Chip icon={<FavoriteIcon />} label={`${totalLikes} likes`} color="secondary" variant="outlined" />
-            </header>
+  return (
+    <div className="blog">
+      <header className="blog__header">
+        <Typography variant="h6" component="h3">
+          Dev notes
+        </Typography>
+        <Chip
+          icon={<FavoriteIcon />}
+          label={`${totalLikes} likes`}
+          color="secondary"
+          variant="outlined"
+        />
+      </header>
 
-            <SearchBar query={query} onQueryChange={(e) => setQuery(e.target.value)} />
+      <SearchBar
+        query={query}
+        onQueryChange={(e) => setQuery(e.target.value)}
+      />
 
-            <Typography variant="body2" color="text.secondary" className="blog__found">
-                Found posts: {foundCount}
-            </Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ my: 2 }}>
+        Found posts: {foundCount}
+      </Typography>
 
-            <PostList
-                posts={posts}
-                query={query}
-                onFoundCountChange={setFoundCount}
-                expandedPostId={expandedPostId}
-                setExpandedPostId={setExpandedPostId}
-                onLikesChange={handleLikesChange}
-            />
-        </div>
-    );
+      <PostList
+        posts={posts}
+        query={query}
+        onFoundCountChange={setFoundCount}
+        expandedPostId={expandedPostId}
+        setExpandedPostId={setExpandedPostId}
+        onLikesChange={handleLikesChange}
+      />
+    </div>
+  );
 }
