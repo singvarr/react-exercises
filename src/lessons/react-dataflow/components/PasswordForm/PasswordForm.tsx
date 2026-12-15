@@ -18,6 +18,9 @@ export function PasswordForm() {
   const handleToggleVisibility = () => {
     setShowPassword((prev) => !prev);
   };
+  const handleResetPassword = () => {
+    setPassword("");
+  };
 
   return (
     <form className="password-form" onSubmit={(e) => e.preventDefault()}>
@@ -40,6 +43,7 @@ export function PasswordForm() {
           variant="outlined"
           size="small"
           sx={{ borderTopLeftRadius: 0, borderBottomLeftRadius: 0, ml: "-1px" }}
+          onClick={handleResetPassword}
         >
           Reset
         </Button>
