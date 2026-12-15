@@ -20,7 +20,6 @@ export function PasswordForm() {
   };
   const handleResetPassword = () => {
     setPassword("");
-    setShowPassword(false);
   };
 
   return (
